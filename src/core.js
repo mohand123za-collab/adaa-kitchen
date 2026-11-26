@@ -49,6 +49,7 @@ function gradePill(e) { const label=e.warning?'إنذار':e.grade||gradeLabel(e
 function gradeLabel(score) { const n=Number(score);return n>=9?'ممتاز':n>=8?'جيد جدًا':n>=7?'جيد':'إنذار تلقائي'; }
 function initial(name='') { return [...String(name).trim()][0]||'م'; }
 function teacherAvatar(name,cls='teacher-initial') { return `<span class="${cls}">${esc(initial(name))}</span>`; }
+function genderLabel(value='') { const v=String(value||''); return v==='شيخ'?'عامل':v==='شيخة'?'عاملة':v; }
 function toast(message,type='') { const el=document.createElement('div');el.className=`toast ${type}`;el.textContent=message;document.getElementById('toast-region').append(el);setTimeout(()=>el.remove(),3800); }
 	const SUPABASE_FUNCTION_URL='https://iilvyanrwcexkejkjzed.supabase.co/functions/v1/adaa-api';
 	const CRITERIA_FUNCTION_URL='https://iilvyanrwcexkejkjzed.supabase.co/functions/v1/adaa-criteria';
