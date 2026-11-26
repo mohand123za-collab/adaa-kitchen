@@ -8,8 +8,8 @@
   "lang": "ar",
   "dir": "rtl",
   "display": "standalone",
-  "background_color": "#fbfaf6",
-  "theme_color": "#123f34",
+  "background_color": "#fffaf5",
+  "theme_color": "#4b2922",
   "icons": [
     {
       "src": "icons/app-192.png",
@@ -23,5 +23,5 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
-  ],
+  ]
 }
