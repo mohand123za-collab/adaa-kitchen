@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "أداء | ADAA — متابعة الأداء التعليمي",
-  "short_name": "أداء",
-  "description": "نظام متابعة وتقييم الأداء التعليمي في معهد تحفيظ القرآن الكريم",
+  "name": "إدارة المطبخ — متابعة إدارة المطبخ المطبخ",
+  "short_name": "إدارة المطبخ",
+  "description": "نظام متابعة وتقييم إدارة المطبخ المطبخ في المطبخ",
   "start_url": "./",
   "scope": "./",
   "lang": "ar",
@@ -24,16 +24,4 @@
       "purpose": "any maskable"
     }
   ],
-  "related_applications": [
-    {
-      "platform": "webapp",
-      "url": "https://adaa-rho.vercel.app/manifest.webmanifest",
-      "id": "https://adaa-rho.vercel.app/"
-    },
-    {
-      "platform": "webapp",
-      "url": "https://mohand123za-collab.github.io/-ADAA/manifest.webmanifest",
-      "id": "https://mohand123za-collab.github.io/-ADAA/"
-    }
-  ]
 }

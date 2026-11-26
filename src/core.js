@@ -1,6 +1,7 @@
 const app = document.getElementById('app');
 const state = { user:null, page:'dashboard', teacherId:null, modal:null, modalBusy:false, mobileOpen:false, report:null, dashboard:null };
-const roleNames = { chair:'رئيس شؤون المعلمين والمعلمات', director:'المدير العام' };
+const roleNames = { chair:'مدير المطبخ', director:'المدير العام' };
+function canManage(){ return state.user?.role==='chair'||state.user?.role==='director'; }
 const iconPaths = {
   grid:'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/>',
   people:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
@@ -26,13 +27,13 @@ const iconPaths = {
   circle:'<circle cx="12" cy="12" r="9"/>',
 };
 const criteriaDefaults = [
-  {key:'respect',label:'حسن التعامل والأدب مع الطلاب',max:10},
-  {key:'rolemodel',label:'التأثير التربوي والأخلاقي والقدوة الحسنة',max:10},
-  {key:'discipline',label:'الانضباط والالتزام',max:10},
-  {key:'goals',label:'تحقيق الأهداف التعليمية اليومية',max:10},
-  {key:'teaching',label:'الكفاءة التعليمية وجودة التدريس',max:10},
-  {key:'growth',label:'تطوير النفس والتعلم المستمر',max:10},
-  {key:'classroom',label:'إدارة الحلقة وضبط الطلاب',max:10},
+  {key:'hygiene',label:'النظافة الشخصية ونظافة منطقة العمل',max:10},
+  {key:'foodSafety',label:'الالتزام بسلامة الغذاء والتخزين',max:10},
+  {key:'quality',label:'جودة إعداد الطعام والالتزام بالوصفة',max:10},
+  {key:'speed',label:'سرعة الإنجاز وتنظيم وقت العمل',max:10},
+  {key:'discipline',label:'الانضباط والالتزام بالدوام',max:10},
+  {key:'teamwork',label:'التعاون مع فريق العمل وحسن التعامل',max:10},
+  {key:'equipment',label:'المحافظة على الأدوات وتقليل الهدر',max:10},
 ];
 let criteria = criteriaDefaults;
 

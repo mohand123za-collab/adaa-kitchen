@@ -11,11 +11,11 @@ CREATE TABLE public.evaluation_criteria_settings (
 
 INSERT INTO public.evaluation_criteria_settings (criterion_key, label, max_score, sort_order)
 VALUES
-  ('planning', 'التخطيط والإعداد', 10, 1),
-  ('delivery', 'جودة التنفيذ', 10, 2),
-  ('interaction', 'التفاعل والمتابعة', 10, 3),
-  ('commitment', 'الانضباط والالتزام', 10, 4),
-  ('outcomes', 'مخرجات الحلقة', 10, 5)
+  ('planning', 'النظافة الشخصية ونظافة منطقة العمل', 10, 1),
+  ('delivery', 'الالتزام بسلامة الغذاء والتخزين', 10, 2),
+  ('interaction', 'جودة إعداد الطعام والالتزام بالوصفة', 10, 3),
+  ('commitment', 'الانضباط والالتزام بالدوام', 10, 4),
+  ('outcomes', 'جودة المخرجات', 10, 5)
 ON CONFLICT (criterion_key) DO NOTHING;
 
 ALTER TABLE public.evaluation_criteria_settings ENABLE ROW LEVEL SECURITY;
