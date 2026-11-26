@@ -89,10 +89,20 @@ document.addEventListener('click',async e=>{
       catch(error){state.modalBusy=false;el.disabled=false;document.getElementById('form-error').innerHTML=`<div class="flash error">${esc(error.message)}</div>`;}
     }
     else if(action==='open-administrative-directive')await openAdministrativeDirectiveModal();
+    else if(action==='edit-administrative-directive')await openAdministrativeDirectiveModal(el.dataset.id);
+    else if(action==='delete-administrative-directive'){
+      if(!window.confirm('حذف هذا التوجيه الإداري؟ لا يمكن التراجع عن الحذف.'))return;
+      await api(`/api/directives/${el.dataset.id}`,{method:'DELETE'});toast('تم حذف التوجيه الإداري.');await renderPage();
+    }
     else if(action==='respond-administrative-directive')await openAdministrativeDirectiveResponse(el.dataset.id);
     else if(action==='create-administrative-directive'){
       if(state.modalBusy)return;const form=document.getElementById('administrative-directive-form');if(!form.reportValidity())return;state.modalBusy=true;el.disabled=true;const fd=new FormData(form);
       try{await api('/api/directives',{method:'POST',body:JSON.stringify({content:fd.get('content'),teacherId:fd.get('teacherId')||null})});state.modalBusy=false;state.modal='';toast('تم إرسال التوجيه الإداري وحفظه.');await renderPage();}
+      catch(error){state.modalBusy=false;el.disabled=false;document.getElementById('form-error').innerHTML=`<div class="flash error">${esc(error.message)}</div>`;}
+    }
+    else if(action==='save-administrative-directive'){
+      if(state.modalBusy)return;const form=document.getElementById('administrative-directive-form');if(!form.reportValidity())return;state.modalBusy=true;el.disabled=true;const fd=new FormData(form);
+      try{await api(`/api/directives/${el.dataset.id}`,{method:'PUT',body:JSON.stringify({content:fd.get('content'),teacherId:fd.get('teacherId')||null})});state.modalBusy=false;state.modal='';toast('تم تعديل التوجيه الإداري.');await renderPage();}
       catch(error){state.modalBusy=false;el.disabled=false;document.getElementById('form-error').innerHTML=`<div class="flash error">${esc(error.message)}</div>`;}
     }
     else if(action==='save-administrative-directive-response'){
